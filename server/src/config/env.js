@@ -39,3 +39,14 @@ export const config = {
 if (config.port <= 0 || config.port > 65535) {
   throw new Error(`[Configuration Error] Invalid PORT specified: ${process.env.PORT}`);
 }
+
+if (config.nodeEnv === 'production') {
+  const missing = [];
+  if (!config.databaseUrl) missing.push('DATABASE_URL');
+  if (!config.jwtSecret) missing.push('JWT_SECRET');
+  if (missing.length > 0) {
+    throw new Error(
+      `[Configuration Error] Missing required production environment variable(s): ${missing.join(', ')}`
+    );
+  }
+}

@@ -12,7 +12,8 @@ onRabbitMQConnect(() => {
   triggerOutboxRelay();
 });
 
-const POLL_INTERVAL_MS = 2000;
+const parsedPollInterval = parseInt(process.env.OUTBOX_POLL_INTERVAL_MS, 10);
+const POLL_INTERVAL_MS = Number.isInteger(parsedPollInterval) && parsedPollInterval > 0 ? parsedPollInterval : 2000;
 const BATCH_SIZE = 50;
 const STALE_CLAIM_SECONDS = 60;
 
